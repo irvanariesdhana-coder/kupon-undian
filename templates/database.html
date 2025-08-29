@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Transaksi dan Kupon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f3f4f6; font-family: 'Inter', sans-serif; }
+        .table-container { max-width: 64rem; margin: 2rem auto; background: white; padding: 2rem; border-radius: 0.5rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.5rem; border: 1px solid #d1d5db; font-size: 12px; } /* Perkecil font ke 12px dan kurangi padding */
+        th { background-color: #f9fafb; font-weight: 600; }
+        .delete-button, .export-button { display: inline-block; padding: 0.5rem 1rem; border-radius: 0.25rem; text-decoration: none; font-weight: 500; cursor: pointer; font-size: 12px; } /* Sesuaikan font tombol */
+        .delete-button { background-color: #ef4444; color: white; }
+        .delete-button:hover { background-color: #dc2626; }
+        .export-button { background-color: #3b82f6; color: white; margin-left: 1rem; }
+        .export-button:hover { background-color: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="table-container">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Data Transaksi</h2>
+        <a href="{{ url_for('export_transaksi') }}" class="export-button">Export to CSV</a>
+        <table>
+            <tr>
+                <th>ID</th><th>Timestamp</th><th>Kode Transaksi</th><th>Nama Customer</th><th>Nama Agen</th>
+                <th>Kantor Cabang</th><th>Unit Transaksi</th><th>Tanggal</th><th>Nominal</th><th>Jenis</th><th>Jumlah Kupon</th><th>Aksi</th>
+            </tr>
+            {% for row in transaksi %}
+            <tr>
+                <td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ row[3] }}</td><td>{{ row[4] }}</td>
+                <td>{{ row[5] }}</td><td>{{ row[6] }}</td><td>{{ row[7] }}</td><td>{{ row[8] }}</td><td>{{ row[9] }}</td><td>{{ row[10] }}</td>
+                <td><a href="#" class="delete-button" onclick="confirmDelete('{{ row[2] }}')">Hapus</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+        <h2 class="text-2xl font-bold text-gray-800 mt-8 mb-6">Data Kupon</h2>
+        <a href="{{ url_for('export_kupon') }}" class="export-button">Export Kupon to CSV</a>
+        <table>
+            <tr><th>ID</th><th>Kode Transaksi</th><th>Nomor Kupon</th><th>Nama</th><th>Agen</th></tr>
+            {% for row in kupon %}
+            <tr>
+                <td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ row[3] }}</td><td>{{ row[4] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    <script>
+        function confirmDelete(kode_transaksi) {
+            if (confirm("Yakin mau Hapus Data Transaksi?")) {
+                window.location.href = "/delete_transaksi/" + kode_transaksi;
+            }
+        }
+    </script>
+</body>
+</html>
